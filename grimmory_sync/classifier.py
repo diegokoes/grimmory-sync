@@ -1,10 +1,13 @@
 import concurrent.futures
 import json
 import re
+import shutil
+import subprocess
 import threading
 
 import anthropic
 
+from .config import STATE_DIR
 from .lookup import lookup_online
 from .plan import PlanEntry, clean_label, count
 from .web import request_json
@@ -117,10 +120,45 @@ class OllamaClassifier:
         return parse_answer(json.loads(answer["message"]["content"]), self.categories)
 
 
+class ClaudeCodeClassifier:
+    """Runs `claude -p`, so the requests count against the Claude subscription, not API credits."""
+    workers = 3
+
+    def __init__(self, settings, categories):
+        self.command = shutil.which("claude")
+        if not self.command:
+            raise ClassifyError("the claude-code backend needs Claude Code: `claude` is not on PATH")
+        self.model = settings.claude_model
+        self.effort = settings.claude_effort
+        self.categories = categories
+        self.name = f"{self.model} ({self.effort}, Claude Code)"
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+
+    def classify(self, details, note=None):
+        result = subprocess.run(
+            [self.command, "-p", user_prompt(details, note),
+             "--model", self.model, "--effort", self.effort,
+             "--system-prompt", system_prompt(self.categories),
+             "--json-schema", json.dumps(answer_schema(self.categories)),
+             "--tools", "", "--strict-mcp-config", "--no-session-persistence",
+             "--output-format", "json"],
+            # The state folder has no CLAUDE.md for Claude Code to pick up.
+            cwd=STATE_DIR, capture_output=True, text=True, timeout=300)
+        try:
+            output = json.loads(result.stdout)
+        except ValueError:
+            raise RuntimeError(f"claude exited with {result.returncode}: "
+                               f"{(result.stderr or result.stdout).strip()[:200]}") from None
+        if output.get("is_error") or "structured_output" not in output:
+            raise RuntimeError(f"claude: {str(output.get('result') or output.get('subtype'))[:200]}")
+        return parse_answer(output["structured_output"], self.categories)
+
+
+BACKENDS = {"claude-code": ClaudeCodeClassifier, "claude": ClaudeClassifier, "ollama": OllamaClassifier}
+
+
 def make_classifier(backend, settings, categories):
-    if backend == "ollama":
-        return OllamaClassifier(settings, categories)
-    return ClaudeClassifier(settings, categories)
+    return BACKENDS[backend](settings, categories)
 
 
 def describe_book(book, lookup=True):

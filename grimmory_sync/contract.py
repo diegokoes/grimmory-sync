@@ -76,5 +76,5 @@ def check_contract(client, state_dir):
     try:
         spec = client.api_spec()
     except Exception as error:
-        return [f"cannot fetch the API spec from /api/v3/api-docs: {error}"], None
+        return [f"cannot fetch the API spec from /api/openapi.json: {error}"], None
     return find_problems(spec), save_snapshot(spec, state_dir)

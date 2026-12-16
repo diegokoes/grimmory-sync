@@ -48,7 +48,7 @@ class GrimmoryClient:
             raise
 
     def api_spec(self):
-        return self.call("GET", "/api/v3/api-docs")
+        return self.call("GET", "/api/openapi.json")
 
     def all_books(self):
         return self.call("GET", "/api/v1/books?withDescription=true&stripForListView=false",

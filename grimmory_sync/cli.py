@@ -31,7 +31,8 @@ def parse_args(argv):
     parser.add_argument("--library", help="plan: only this library, by name or id")
     parser.add_argument("--limit", type=int, help="plan: only the first N books")
     parser.add_argument("--no-lookup", action="store_true", help="plan: never look books up online")
-    parser.add_argument("--backend", choices=["claude", "ollama"], help="default: from the config")
+    parser.add_argument("--backend", choices=["claude-code", "claude", "ollama"],
+                        help="claude-code uses the Claude subscription, claude uses API credits. Default: from the config")
     parser.add_argument("--yes", action="store_true", help="apply, shelves: do not ask")
     parser.add_argument("--skip-api-check", action="store_true", help="run without the API check")
     return parser.parse_args(argv)

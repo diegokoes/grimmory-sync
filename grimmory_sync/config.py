@@ -31,7 +31,7 @@ class Settings:
     url: str = ""
     user: str = ""
     password: str = ""
-    backend: str = "claude"
+    backend: str = "claude-code"
     claude_model: str = "claude-sonnet-5-5"
     claude_effort: str = "medium"
     ollama_url: str = "http://localhost:11434"

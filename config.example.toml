@@ -6,7 +6,7 @@ url = "http://grimmory.local:6060"
 user = "tagger"
 password = ""
 
-# backend = "claude"            # or "ollama"
+# backend = "claude-code"       # Claude subscription through `claude -p`. Or "claude" for API credits, or "ollama"
 # claude_model = "claude-sonnet-5-5"
 # claude_effort = "medium"      # low, medium or high
 # ollama_url = "http://localhost:11434"

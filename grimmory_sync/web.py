@@ -15,4 +15,10 @@ def request_json(method, url, body=None, token=None, timeout=120):
         request.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=timeout) as response:
         raw = response.read()
-    return json.loads(raw) if raw.strip() else None
+        content_type = response.headers.get("Content-Type", "")
+    if not raw.strip():
+        return None
+    # Grimmory answers unknown paths with its web page instead of a 404.
+    if "html" in content_type:
+        raise ValueError(f"{method} {url} returned an HTML page, not JSON")
+    return json.loads(raw)
