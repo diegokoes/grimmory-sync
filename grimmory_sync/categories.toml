@@ -1,0 +1,113 @@
+# Each name is the exact tag added to a book and the name of its magic shelf.
+# Renaming a category after tagging leaves the old tag on the books.
+# icon is a Lucide icon name, used when the shelf is created.
+
+[[category]]
+name = "Novel"
+icon = "book-open"
+guide = "literary and general fiction, including historical fiction, classics, short stories and magical realism"
+
+[[category]]
+name = "Sci-Fi"
+icon = "rocket"
+guide = "science fiction: futures, technology, space, alternate worlds"
+
+[[category]]
+name = "Fantasy"
+icon = "wand-sparkles"
+guide = "fiction built on magic or the supernatural: invented worlds, myths, fairy tales"
+
+[[category]]
+name = "Horror"
+icon = "skull"
+guide = "fiction whose main aim is fear or dread"
+
+[[category]]
+name = "Dystopia"
+icon = "eye"
+guide = "fiction set in an oppressive or broken society, such as 1984 or The Handmaid's Tale; also give the book's main genre"
+
+[[category]]
+name = "Post-Apocalyptic"
+icon = "radiation"
+guide = "fiction set during or after the collapse of civilisation; also give the book's main genre"
+
+[[category]]
+name = "Poetry"
+icon = "feather"
+guide = "poetry collections and long poems"
+
+[[category]]
+name = "Biography"
+icon = "user"
+guide = "the life of a real person, written by someone else"
+
+[[category]]
+name = "Memoir"
+icon = "notebook-pen"
+guide = "a real person's account of their own life, including autobiographies and diaries"
+
+[[category]]
+name = "History"
+icon = "landmark"
+guide = "non-fiction mainly about the past"
+
+[[category]]
+name = "Philosophy"
+icon = "lightbulb"
+guide = "philosophical works, ethics, political theory as theory"
+
+[[category]]
+name = "Politics"
+icon = "scale"
+guide = "non-fiction about power: governments, ideologies, geopolitics, political essays"
+
+[[category]]
+name = "Society"
+icon = "users"
+guide = "non-fiction about how people live together: class, culture, work, sociology"
+
+[[category]]
+name = "Economics"
+icon = "chart-line"
+guide = "economics, business, money and finance"
+
+[[category]]
+name = "Psychology"
+icon = "brain"
+guide = "psychology, the mind, relationships and self-help"
+
+[[category]]
+name = "Science"
+icon = "flask-conical"
+guide = "popular science and the natural sciences"
+
+[[category]]
+name = "Tech"
+icon = "cpu"
+guide = "programming, engineering, computing, AI and the tech industry"
+
+[[category]]
+name = "Cinema"
+icon = "clapperboard"
+guide = "film, directors, screenwriting, film criticism"
+
+[[category]]
+name = "Design"
+icon = "pen-tool"
+guide = "graphic, product and interior design, typography, architecture"
+
+[[category]]
+name = "Photography"
+icon = "camera"
+guide = "photography, photographers and photo books"
+
+[[category]]
+name = "Art"
+icon = "palette"
+guide = "painting, sculpture, art history and artists"
+
+[[category]]
+name = "Music"
+icon = "music"
+guide = "music, musicians, music theory"

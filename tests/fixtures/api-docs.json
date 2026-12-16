@@ -1,0 +1,239 @@
+{
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/auth/login": {
+   "post": {
+    "parameters": []
+   }
+  },
+  "/api/v1/books": {
+   "get": {
+    "parameters": [
+     {
+      "name": "withDescription",
+      "in": "query"
+     },
+     {
+      "name": "stripForListView",
+      "in": "query"
+     }
+    ]
+   }
+  },
+  "/api/v1/books/batch": {
+   "get": {
+    "parameters": [
+     {
+      "name": "ids",
+      "in": "query"
+     }
+    ]
+   }
+  },
+  "/api/v1/books/bulk-edit-metadata": {
+   "put": {
+    "parameters": []
+   }
+  },
+  "/api/magic-shelves": {
+   "get": {
+    "parameters": []
+   },
+   "post": {
+    "parameters": []
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AccessTokenDto": {
+    "properties": {
+     "accessToken": {},
+     "refreshToken": {},
+     "expires": {},
+     "isDefaultPassword": {}
+    }
+   },
+   "BulkMetadataUpdateRequest": {
+    "properties": {
+     "bookIds": {},
+     "authors": {},
+     "clearAuthors": {},
+     "publisher": {},
+     "clearPublisher": {},
+     "language": {},
+     "clearLanguage": {},
+     "seriesName": {},
+     "clearSeriesName": {},
+     "seriesTotal": {},
+     "clearSeriesTotal": {},
+     "publishedDate": {},
+     "clearPublishedDate": {},
+     "genres": {},
+     "clearGenres": {},
+     "moods": {},
+     "clearMoods": {},
+     "tags": {},
+     "clearTags": {},
+     "mergeCategories": {},
+     "mergeMoods": {},
+     "mergeTags": {},
+     "ageRating": {},
+     "clearAgeRating": {},
+     "contentRating": {},
+     "clearContentRating": {}
+    }
+   },
+   "Book": {
+    "properties": {
+     "id": {},
+     "libraryId": {},
+     "libraryName": {},
+     "primaryFile": {},
+     "title": {},
+     "lastReadTime": {},
+     "addedOn": {},
+     "metadata": {},
+     "metadataMatchScore": {},
+     "pdfProgress": {},
+     "epubProgress": {},
+     "cbxProgress": {},
+     "audiobookProgress": {},
+     "koreaderProgress": {},
+     "koboProgress": {},
+     "personalRating": {},
+     "shelves": {},
+     "readStatus": {},
+     "dateFinished": {},
+     "libraryPath": {},
+     "alternativeFormats": {},
+     "supplementaryFiles": {},
+     "isPhysical": {},
+     "seriesBookIds": {}
+    }
+   },
+   "BookMetadata": {
+    "properties": {
+     "bookId": {},
+     "title": {},
+     "subtitle": {},
+     "publisher": {},
+     "publishedDate": {},
+     "description": {},
+     "seriesName": {},
+     "seriesNumber": {},
+     "seriesTotal": {},
+     "isbn13": {},
+     "isbn10": {},
+     "pageCount": {},
+     "language": {},
+     "narrator": {},
+     "abridged": {},
+     "audiobookMetadata": {},
+     "comicMetadata": {},
+     "openlibraryId": {},
+     "asin": {},
+     "amazonRating": {},
+     "amazonReviewCount": {},
+     "goodreadsId": {},
+     "comicvineId": {},
+     "goodreadsRating": {},
+     "goodreadsReviewCount": {},
+     "hardcoverId": {},
+     "hardcoverBookId": {},
+     "hardcoverRating": {},
+     "hardcoverReviewCount": {},
+     "doubanId": {},
+     "doubanRating": {},
+     "doubanReviewCount": {},
+     "lubimyczytacRating": {},
+     "googleId": {},
+     "lubimyczytacId": {},
+     "ranobedbId": {},
+     "ranobedbRating": {},
+     "audibleId": {},
+     "audibleRating": {},
+     "audibleReviewCount": {},
+     "applebooksId": {},
+     "applebooksRating": {},
+     "applebooksReviewCount": {},
+     "externalUrl": {},
+     "coverUpdatedOn": {},
+     "audiobookCoverUpdatedOn": {},
+     "authors": {},
+     "categories": {},
+     "moods": {},
+     "tags": {},
+     "provider": {},
+     "thumbnailUrl": {},
+     "bookReviews": {},
+     "rating": {},
+     "isFixedLayout": {},
+     "allMetadataLocked": {},
+     "titleLocked": {},
+     "subtitleLocked": {},
+     "publisherLocked": {},
+     "publishedDateLocked": {},
+     "descriptionLocked": {},
+     "seriesNameLocked": {},
+     "seriesNumberLocked": {},
+     "seriesTotalLocked": {},
+     "isbn13Locked": {},
+     "isbn10Locked": {},
+     "openlibraryIdLocked": {},
+     "asinLocked": {},
+     "goodreadsIdLocked": {},
+     "comicvineIdLocked": {},
+     "hardcoverIdLocked": {},
+     "hardcoverBookIdLocked": {},
+     "doubanIdLocked": {},
+     "googleIdLocked": {},
+     "pageCountLocked": {},
+     "languageLocked": {},
+     "amazonRatingLocked": {},
+     "amazonReviewCountLocked": {},
+     "goodreadsRatingLocked": {},
+     "goodreadsReviewCountLocked": {},
+     "hardcoverRatingLocked": {},
+     "hardcoverReviewCountLocked": {},
+     "doubanRatingLocked": {},
+     "doubanReviewCountLocked": {},
+     "lubimyczytacIdLocked": {},
+     "lubimyczytacRatingLocked": {},
+     "ranobedbIdLocked": {},
+     "ranobedbRatingLocked": {},
+     "audibleIdLocked": {},
+     "audibleRatingLocked": {},
+     "audibleReviewCountLocked": {},
+     "applebooksIdLocked": {},
+     "applebooksRatingLocked": {},
+     "applebooksReviewCountLocked": {},
+     "externalUrlLocked": {},
+     "coverLocked": {},
+     "audiobookCoverLocked": {},
+     "authorsLocked": {},
+     "categoriesLocked": {},
+     "moodsLocked": {},
+     "tagsLocked": {},
+     "reviewsLocked": {},
+     "narratorLocked": {},
+     "abridgedLocked": {},
+     "ageRating": {},
+     "contentRating": {},
+     "ageRatingLocked": {},
+     "contentRatingLocked": {}
+    }
+   },
+   "MagicShelf": {
+    "properties": {
+     "id": {},
+     "name": {},
+     "icon": {},
+     "iconType": {},
+     "filterJson": {},
+     "isPublic": {}
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+# Copy to ~/.config/grimmory-sync/config.toml and chmod 600.
+# Environment variables override these: GRIMMORY_URL, GRIMMORY_USER, GRIMMORY_PASSWORD,
+# GRIMMORY_SYNC_BACKEND, CLAUDE_MODEL, CLAUDE_EFFORT, OLLAMA_URL, OLLAMA_MODEL.
+
+url = "http://grimmory.local:6060"
+user = "tagger"
+password = ""
+
+# backend = "claude"            # or "ollama"
+# claude_model = "claude-sonnet-5-5"
+# claude_effort = "medium"      # low, medium or high
+# ollama_url = "http://localhost:11434"
+# ollama_model = "llama3.1:8b"
